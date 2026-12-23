@@ -62,7 +62,7 @@ describe('ThemeProvider', () => {
     mqlMatches = false
     listeners = []
     mockMatchMedia()
-    document.head.innerHTML = '<meta name="theme-color" content="#0a1015">'
+    document.head.innerHTML = '<meta name="theme-color" content="#0e1113">'
     root.removeAttribute('data-theme')
     root.style.colorScheme = ''
     container = document.createElement('div')
@@ -108,7 +108,7 @@ describe('ThemeProvider', () => {
     setSystemLight(true)
     expect(root.dataset.theme).toBe('light')
     expect(root.style.colorScheme).toBe('light')
-    expect(metaContent()).toBe('#f3f6f7')
+    expect(metaContent()).toBe('#f4f6f7')
     setSystemLight(false)
     expect(root.dataset.theme).toBe('dark')
   })

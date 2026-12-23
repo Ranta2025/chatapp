@@ -11,8 +11,8 @@ export const manifest: Partial<ManifestOptions> = {
   start_url: '/',
   display: 'standalone',
   orientation: 'any',
-  background_color: '#0a1015',
-  theme_color: '#0a1015',
+  background_color: '#0e1113',
+  theme_color: '#0e1113',
   categories: [
     'social',
     'communication'

@@ -25,26 +25,25 @@ const STEPS = [
 /** Maqueta de la app para el hero */
 interface MockupChat {
     name: string;
-    gradient: string;
+    color: string;
     preview: string;
     PreviewIcon?: ComponentType<{ className?: string }>;
     active: boolean;
 }
 
 const MOCKUP_CHATS: MockupChat[] = [
-    { name: 'Laura', gradient: 'from-amber-500 to-rose-500', preview: '¿Nos vemos a las 8?', active: true },
-    { name: 'Equipo', gradient: 'from-indigo-500 to-purple-500', preview: 'Ana: ¡listo!', PreviewIcon: ArrowTrendingUpIcon, active: false },
-    { name: 'Marcos', gradient: 'from-sky-500 to-indigo-500', preview: 'Nota de voz', active: false },
+    { name: 'Laura', color: 'bg-amber-700', preview: '¿Nos vemos a las 8?', active: true },
+    { name: 'Equipo', color: 'bg-indigo-600', preview: 'Ana: ¡listo!', PreviewIcon: ArrowTrendingUpIcon, active: false },
+    { name: 'Marcos', color: 'bg-teal-700', preview: 'Nota de voz', active: false },
 ];
 
 const AppMockup = () => (
     <div className="relative w-full max-w-xl mx-auto">
-        <div className="absolute -inset-6 bg-gradient-to-r from-indigo-500/25 to-purple-500/25 blur-3xl rounded-full" aria-hidden="true" />
-        <div className="relative glass rounded-3xl overflow-hidden shadow-2xl shadow-black/50 flex h-[340px] sm:h-[380px]">
+        <div className="relative bg-slate-900 border border-fg/10 rounded-2xl overflow-hidden shadow-2xl shadow-black/30 flex h-[340px] sm:h-[380px]">
             <div className="hidden sm:flex flex-col w-44 border-r border-fg/[0.06] bg-slate-900/60 p-3 gap-1.5">
-                {MOCKUP_CHATS.map(({ name, gradient, preview, PreviewIcon, active }) => (
+                {MOCKUP_CHATS.map(({ name, color, preview, PreviewIcon, active }) => (
                     <div key={name} className={`flex items-center gap-2 rounded-xl p-2 ${active ? 'bg-indigo-500/10 ring-1 ring-indigo-500/20' : ''}`}>
-                        <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center text-xs font-semibold`}>{name.charAt(0)}</div>
+                        <div className={`w-8 h-8 rounded-full ${color} text-on-accent flex items-center justify-center text-xs font-semibold`}>{name.charAt(0)}</div>
                         <div className="min-w-0">
                             <div className="text-xs font-semibold truncate">{name}</div>
                             <div className="text-[10px] text-slate-400 truncate flex items-center gap-1">
@@ -57,10 +56,10 @@ const AppMockup = () => (
             </div>
             <div className="flex-1 flex flex-col chat-surface">
                 <div className="flex items-center gap-2.5 px-4 py-3 border-b border-fg/[0.06] bg-slate-900/60">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-xs font-semibold">L</div>
+                    <div className="w-8 h-8 rounded-full bg-amber-700 text-on-accent flex items-center justify-center text-xs font-semibold">L</div>
                     <div>
                         <div className="text-sm font-semibold">Laura</div>
-                        <div className="text-[11px] text-indigo-400">en línea</div>
+                        <div className="text-[11px] text-emerald-400">en línea</div>
                     </div>
                 </div>
                 <div className="flex-1 p-4 space-y-2.5 text-sm">
@@ -71,7 +70,7 @@ const AppMockup = () => (
                 </div>
                 <div className="p-3 border-t border-fg/[0.06] bg-slate-900/60 flex items-center gap-2">
                     <div className="flex-1 h-9 rounded-xl bg-slate-800/80 px-3 flex items-center text-xs text-slate-500">Escribe un mensaje…</div>
-                    <div className="w-9 h-9 rounded-full bg-indigo-500" />
+                    <div className="w-9 h-9 rounded-full bg-indigo-600" />
                 </div>
             </div>
         </div>
@@ -124,12 +123,12 @@ export default function Welcome() {
             <section className="max-w-6xl mx-auto px-5 pt-12 pb-20 lg:pt-20 grid lg:grid-cols-2 gap-14 items-center">
                 <div className="text-center lg:text-left animate-slide-up">
                     <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium text-slate-300 mb-6">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         Mensajería en tiempo real
                     </span>
                     <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-balance">
                         Conecta con quien importa,{' '}
-                        <span className="text-gradient">al instante.</span>
+                        <span className="text-indigo-400">al instante.</span>
                     </h1>
                     <p className="mt-6 text-lg text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                         Chatea, envía notas de voz, comparte archivos y haz videollamadas con tus
@@ -157,7 +156,7 @@ export default function Welcome() {
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {FEATURES.map(f => (
-                        <div key={f.title} className="glass rounded-2xl p-6 hover:border-indigo-500/30 hover:-translate-y-0.5 transition-all">
+                        <div key={f.title} className="bg-slate-900 border border-fg/[0.06] rounded-2xl p-6">
                             <div className="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-300 mb-4">
                                 <f.Icon className="w-6 h-6" />
                             </div>
@@ -175,8 +174,8 @@ export default function Welcome() {
                 </div>
                 <div className="grid md:grid-cols-3 gap-4">
                     {STEPS.map((step, i) => (
-                        <div key={step.title} className="relative glass rounded-2xl p-6">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-slate-950 font-bold flex items-center justify-center mb-4">{i + 1}</div>
+                        <div key={step.title} className="relative bg-slate-900 border border-fg/[0.06] rounded-2xl p-6">
+                            <div className="w-10 h-10 rounded-full bg-indigo-600 text-on-accent font-bold flex items-center justify-center mb-4">{i + 1}</div>
                             <h3 className="font-semibold text-lg mb-1">{step.title}</h3>
                             <p className="text-sm text-slate-400">{step.text}</p>
                         </div>
@@ -186,7 +185,7 @@ export default function Welcome() {
 
             {/* CTA final */}
             <section className="max-w-6xl mx-auto px-5 pb-20">
-                <div className="relative overflow-hidden rounded-3xl border border-indigo-500/20 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-purple-500/15 p-10 sm:p-14 text-center">
+                <div className="relative overflow-hidden rounded-2xl border border-indigo-500/20 bg-indigo-500/10 p-10 sm:p-14 text-center">
                     <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">¿Listo para empezar?</h2>
                     <p className="mt-3 text-slate-300">Crea tu cuenta gratis y empieza a conversar hoy mismo.</p>
                     <Link to={user ? '/dashboard' : '/register'} className="btn-primary mt-8 text-base">

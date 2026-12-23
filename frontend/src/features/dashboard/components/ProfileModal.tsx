@@ -142,8 +142,8 @@ const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
             className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-modal p-4"
             onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
-            <div className="bg-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-700/50">
-                <div className="p-6 border-b border-slate-700/50 flex justify-between items-center bg-slate-800/50">
+            <div className="bg-slate-900 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-700/50">
+                <div className="p-6 border-b border-slate-700/50 flex justify-between items-center bg-slate-900">
                     <h2 className="text-xl font-semibold text-slate-100">Editar Perfil</h2>
                     <button
                         onClick={onClose}
@@ -160,7 +160,7 @@ const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
                             {newAvatarPreview || (myAvatar && !removeAvatar) ? (
                                 <img src={newAvatarPreview || myAvatar} alt="avatar" className="w-24 h-24 rounded-full object-cover border-2 border-indigo-500/50" />
                             ) : (
-                                <div className="w-24 h-24 bg-gradient-to-tr from-indigo-600 to-slate-600 rounded-full flex items-center justify-center font-bold text-3xl border-2 border-indigo-500/50 text-on-accent">
+                                <div className="w-24 h-24 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-3xl border-2 border-indigo-500/50 text-on-accent">
                                     {user?.username?.charAt(0).toUpperCase()}
                                 </div>
                             )}
@@ -300,7 +300,7 @@ const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
                         </button>
                         <button
                             type="submit"
-                            className="flex-1 px-4 py-2.5 rounded-xl font-medium text-on-accent bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.98]"
+                            className="flex-1 px-4 py-2.5 rounded-xl font-medium text-on-accent bg-indigo-600 hover:bg-indigo-500 transition-all active:scale-[0.98]"
                             disabled={uploadingAvatar || uploadingWallpaper}
                         >
                             {uploadingAvatar ? 'Guardando...' : 'Guardar Cambios'}

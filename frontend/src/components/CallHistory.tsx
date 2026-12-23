@@ -72,7 +72,7 @@ function getStatusInfo(status: CallLogStatus, isOutgoing: boolean): { color: str
             return { color: 'text-green-400', label: '' };
         case 'missed':
             return {
-                color: isOutgoing ? 'text-gray-400' : 'text-red-400',
+                color: isOutgoing ? 'text-slate-400' : 'text-red-400',
                 label: isOutgoing ? 'Sin respuesta' : 'Perdida'
             };
         case 'rejected':
@@ -81,9 +81,9 @@ function getStatusInfo(status: CallLogStatus, isOutgoing: boolean): { color: str
                 label: isOutgoing ? 'Rechazada' : 'Rechazada'
             };
         case 'unavailable':
-            return { color: 'text-gray-400', label: 'No disponible' };
+            return { color: 'text-slate-400', label: 'No disponible' };
         default:
-            return { color: 'text-gray-400', label: status };
+            return { color: 'text-slate-400', label: status };
     }
 }
 

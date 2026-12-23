@@ -243,7 +243,7 @@ const GroupMessageInput = () => {
                         onClick={editingMessageId ? handleEditMessageSave : onSend}
                         // Nuevo texto: habilitado offline (outbox). Edición: online-only.
                         disabled={editingMessageId ? !isConnected || !editingMessageText.trim() : !text.trim()}
-                        className="p-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-on-accent rounded-full transition-all flex-shrink-0 shadow-lg"
+                        className="p-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-on-accent rounded-full transition-all flex-shrink-0"
                         aria-label="Enviar"
                     >
                         {editingMessageId ? (

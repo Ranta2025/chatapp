@@ -331,7 +331,7 @@ export default function StickerPanel({
                             aria-selected={selected}
                             onClick={() => { setActiveTab(item.id); setMenuFor(null); }}
                             className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-medium transition-colors shrink-0 ${
-                                selected ? 'bg-emerald-600/80 text-on-accent' : 'text-slate-400 hover:bg-fg/10 hover:text-slate-200'
+                                selected ? 'bg-indigo-600 text-on-accent' : 'text-slate-400 hover:bg-fg/10 hover:text-slate-200'
                             }`}
                         >
                             <TabIcon>{item.icon}</TabIcon>
@@ -353,7 +353,7 @@ export default function StickerPanel({
                         type="button"
                         aria-label="Crear sticker"
                         onClick={() => setCreatorOpen(true)}
-                        className="w-16 h-16 rounded-xl flex items-center justify-center border border-dashed border-emerald-500/60 text-emerald-400 text-2xl hover:bg-emerald-500/10 active:scale-95 transition-all"
+                        className="w-16 h-16 rounded-xl flex items-center justify-center border border-dashed border-indigo-500/60 text-indigo-300 text-2xl hover:bg-indigo-500/10 active:scale-95 transition-all"
                     >
                         +
                     </button>

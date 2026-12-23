@@ -61,7 +61,7 @@ describe('Sidebar system messages', () => {
     it('shows the empty-chat copy when the only message is a system notice, and no unread badge', () => {
         renderWith([sys(2)]);
         expect(container.textContent).toContain('Toca para empezar a chatear');
-        expect(container.querySelector('.bg-indigo-500.rounded-full, [aria-label*="no le"]')).toBeNull();
+        expect(container.querySelector('[aria-label*="no le"]')).toBeNull();
     });
 
     it('does not count the system notice in the unread badge but counts a real unseen message', () => {

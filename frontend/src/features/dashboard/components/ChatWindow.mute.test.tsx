@@ -100,11 +100,11 @@ describe('ChatWindow mute menu', () => {
         press('ArrowDown');
         expect(document.activeElement).toBe(menuItem('8 horas'));
         press('End');
-        expect(document.activeElement).toBe(menuItem('Siempre'));
+        expect(document.activeElement).toBe(menuItem('Vaciar chat'));
         press('ArrowDown');
         expect(document.activeElement).toBe(menuItem('Silenciar notificaciones'));
         press('ArrowUp');
-        expect(document.activeElement).toBe(menuItem('Siempre'));
+        expect(document.activeElement).toBe(menuItem('Vaciar chat'));
         press('Escape');
         expect(document.body.querySelector('[role="menu"]')).toBeNull();
         expect(document.activeElement).toBe(byLabel('Más opciones'));

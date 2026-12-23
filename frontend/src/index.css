@@ -3,7 +3,7 @@
 /* ──────────────────────────────────────────────────────────────────────────
    Sistema de diseño
    Las paletas "indigo", "purple" y "slate" que usan los componentes se
-   redefinen aquí: indigo = color de marca (esmeralda), purple = acento (cian)
+   redefinen aquí: indigo = color de marca (azul), purple = acento (cian)
    y slate = neutros "tinta" oscuros. Así todo el UI queda coherente sin tocar
    cada clase, y el tema se ajusta desde un único sitio.
    ────────────────────────────────────────────────────────────────────────── */
@@ -139,28 +139,28 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --t-slate-50: #f5f7f8;
-  --t-slate-100: #e9edef;
-  --t-slate-200: #d2d9dd;
-  --t-slate-300: #aeb9bf;
-  --t-slate-400: #8796a0;
-  --t-slate-500: #647480;
-  --t-slate-600: #4a5864;
-  --t-slate-700: #323f49;
-  --t-slate-800: #1e2a33;
-  --t-slate-900: #121b22;
-  --t-slate-950: #0a1015;
-  --t-indigo-50: #ecfdf6;
-  --t-indigo-100: #d1faea;
-  --t-indigo-200: #a6f2d5;
-  --t-indigo-300: #6de4bb;
-  --t-indigo-400: #36cf9d;
-  --t-indigo-500: #13b584;
-  --t-indigo-600: #09936c;
-  --t-indigo-700: #0a7559;
-  --t-indigo-800: #0c5d48;
-  --t-indigo-900: #0c4d3d;
-  --t-indigo-950: #032b22;
+  --t-slate-50: #f7f8f8;
+  --t-slate-100: #ebedee;
+  --t-slate-200: #d7dbdd;
+  --t-slate-300: #b9c0c4;
+  --t-slate-400: #99a2a8;
+  --t-slate-500: #7e888f;
+  --t-slate-600: #485158;
+  --t-slate-700: #2e353a;
+  --t-slate-800: #1f2529;
+  --t-slate-900: #15191c;
+  --t-slate-950: #0e1113;
+  --t-indigo-50: #eaf6fc;
+  --t-indigo-100: #d2ebf8;
+  --t-indigo-200: #a9d8f1;
+  --t-indigo-300: #78c0e8;
+  --t-indigo-400: #45a4d9;
+  --t-indigo-500: #1f8ac6;
+  --t-indigo-600: #1273ab;
+  --t-indigo-700: #0f6190;
+  --t-indigo-800: #0f4f75;
+  --t-indigo-900: #103f5c;
+  --t-indigo-950: #0a2536;
   --t-purple-50: #ecfeff;
   --t-purple-100: #cffafe;
   --t-purple-200: #a5f0fb;
@@ -173,7 +173,7 @@
   --t-purple-900: #164c5f;
   --t-purple-950: #083241;
   --t-fg: #ffffff;
-  --t-fg-muted: #aeb9bf;
+  --t-fg-muted: #b9c0c4;
   --t-on-accent: #ffffff;
   --t-overlay: rgb(255 255 255 / 0.05);
   --t-overlay-strong: rgb(255 255 255 / 0.1);
@@ -199,28 +199,28 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --t-slate-50: #0c141a;
-  --t-slate-100: #1a242c;
-  --t-slate-200: #2d3841;
-  --t-slate-300: #44505a;
-  --t-slate-400: #5a6772;
-  --t-slate-500: #7d8a94;
-  --t-slate-600: #a3adb5;
-  --t-slate-700: #c9d0d5;
-  --t-slate-800: #e8ecef;
+  --t-slate-50: #0c0f11;
+  --t-slate-100: #1a1f23;
+  --t-slate-200: #2d3439;
+  --t-slate-300: #434c52;
+  --t-slate-400: #58626a;
+  --t-slate-500: #6c767e;
+  --t-slate-600: #a6aeb4;
+  --t-slate-700: #cdd3d7;
+  --t-slate-800: #e9ecee;
   --t-slate-900: #ffffff;
-  --t-slate-950: #f3f6f7;
-  --t-indigo-50: #053927;
-  --t-indigo-100: #064b34;
-  --t-indigo-200: #085e41;
-  --t-indigo-300: #09714f;
-  --t-indigo-400: #0b895f;
-  --t-indigo-500: #0da573;
-  --t-indigo-600: #0c9265;
-  --t-indigo-700: #0a7f58;
-  --t-indigo-800: #096d4b;
-  --t-indigo-900: #c6fae9;
-  --t-indigo-950: #e3fdf4;
+  --t-slate-950: #f4f6f7;
+  --t-indigo-50: #072536;
+  --t-indigo-100: #0b3149;
+  --t-indigo-200: #0d4263;
+  --t-indigo-300: #0e5179;
+  --t-indigo-400: #0f6190;
+  --t-indigo-500: #1273ab;
+  --t-indigo-600: #116a9e;
+  --t-indigo-700: #0f6190;
+  --t-indigo-800: #0d5279;
+  --t-indigo-900: #cfe8f6;
+  --t-indigo-950: #e8f4fb;
   --t-purple-50: #053039;
   --t-purple-100: #06404b;
   --t-purple-200: #08505e;
@@ -232,8 +232,8 @@
   --t-purple-800: #095c6d;
   --t-purple-900: #c6f2fa;
   --t-purple-950: #e3f8fd;
-  --t-fg: #0c141a;
-  --t-fg-muted: #44505a;
+  --t-fg: #0c0f11;
+  --t-fg-muted: #434c52;
   --t-on-accent: #ffffff;
   --t-overlay: rgb(0 0 0 / 0.04);
   --t-overlay-strong: rgb(0 0 0 / 0.08);
@@ -606,31 +606,23 @@
     @apply bg-slate-900/70 backdrop-blur-xl border border-fg/[0.06];
   }
 
-  /* Fondo de la zona de conversación: degradado suave + patrón de puntos */
+  /* Fondo de la zona de conversación: patrón de puntos discreto */
   .chat-surface {
     background-color: var(--color-slate-950);
     background-image:
-      radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in oklab, var(--color-indigo-500) 7%, transparent), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 0% 100%, color-mix(in oklab, var(--color-purple-500) 6%, transparent), transparent 60%),
       radial-gradient(color-mix(in oklab, var(--color-slate-400) 9%, transparent) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
+    background-size: 22px 22px;
   }
 
   /* Fondo de las pantallas públicas (bienvenida / autenticación) */
   .hero-surface {
     background-color: var(--color-slate-950);
     background-image:
-      radial-gradient(ellipse 60% 50% at 20% 10%, color-mix(in oklab, var(--color-indigo-500) 18%, transparent), transparent 60%),
-      radial-gradient(ellipse 50% 45% at 85% 20%, color-mix(in oklab, var(--color-purple-500) 16%, transparent), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 50% 100%, color-mix(in oklab, var(--color-indigo-500) 8%, transparent), transparent 60%);
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-indigo-300 via-indigo-400 to-purple-400 bg-clip-text text-transparent;
+      radial-gradient(ellipse 70% 45% at 50% 0%, color-mix(in oklab, var(--color-indigo-500) 14%, transparent), transparent 70%);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 px-5 py-3 font-semibold text-on-accent shadow-lg shadow-indigo-500/25 transition-all hover:brightness-110 hover:shadow-indigo-500/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-on-accent transition-colors hover:bg-indigo-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {

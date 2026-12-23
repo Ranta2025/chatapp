@@ -186,7 +186,7 @@ const ForwardMessageModal = ({ isOpen, onClose, onForward, message }: ForwardMes
                             className={`px-4 py-2 text-sm font-semibold rounded-xl transition-colors flex items-center gap-2 ${
                                 selected.length === 0
                                     ? 'bg-slate-700 text-slate-500 cursor-not-allowed'
-                                    : 'bg-indigo-600 hover:bg-indigo-500 text-on-accent shadow-lg shadow-indigo-900/30'
+                                    : 'bg-indigo-600 hover:bg-indigo-500 text-on-accent'
                             }`}
                         >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

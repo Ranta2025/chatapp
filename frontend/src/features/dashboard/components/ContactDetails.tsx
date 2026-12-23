@@ -113,7 +113,7 @@ const ContactDetails = ({ isOpen, onClose, onStartCall, setViewImage }: ContactD
                     {avatarUrl ? (
                         <img src={avatarUrl} alt="" className="w-full h-full object-cover rounded-full" />
                     ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-4xl font-bold text-on-accent">
+                        <div className="w-full h-full bg-indigo-600 rounded-full flex items-center justify-center text-4xl font-bold text-on-accent">
                             {displayName?.charAt(0)?.toUpperCase()}
                         </div>
                     )}
@@ -125,7 +125,7 @@ const ContactDetails = ({ isOpen, onClose, onStartCall, setViewImage }: ContactD
                         </div>
                     )}
                     {isContactOnline(selected.telephon) && (
-                        <div className="absolute bottom-1 right-1 w-5 h-5 bg-green-500 rounded-full border-4 border-slate-900"></div>
+                        <div className="absolute bottom-1 right-1 w-5 h-5 bg-emerald-400 rounded-full border-4 border-slate-900"></div>
                     )}
                 </div>
                 
@@ -163,7 +163,7 @@ const ContactDetails = ({ isOpen, onClose, onStartCall, setViewImage }: ContactD
                             <button 
                                 onClick={() => onStartCall('video')}
                                 disabled={!isConnected}
-                                className="flex-1 flex flex-col items-center justify-center gap-2 p-3 bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-purple-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="flex-1 flex flex-col items-center justify-center gap-2 p-3 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 hover:text-indigo-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />

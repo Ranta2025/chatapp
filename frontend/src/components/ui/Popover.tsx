@@ -29,7 +29,8 @@ export interface PopoverProps {
  * - Se posiciona a partir del rect de `anchorRef.current` (el disparador).
  * - Se voltea hacia arriba si no cabe debajo, y se realinea dentro del
  *   viewport horizontalmente.
- * - Se reposiciona en scroll/resize mientras está abierto (no se cierra).
+ * - Se reposiciona en scroll/resize, o si cambia su tamaño, mientras está
+ *   abierto (no se cierra).
  * - Se cierra con click/tap fuera o con Escape (vía useEscapeToClose, que
  *   coordina con modales anidados para que Escape cierre solo el popover).
  * - Devuelve el foco al disparador al cerrarse.
@@ -99,8 +100,13 @@ export default function Popover({
         window.addEventListener('resize', reposition);
         // capture:true para detectar scroll en cualquier contenedor ancestro.
         window.addEventListener('scroll', reposition, true);
+        // El contenido puede crecer ya abierto (datos que llegan, otra pestaña):
+        // sin recolocarlo, un popover abierto hacia arriba se sale por abajo.
+        const sizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(reposition);
+        if (popoverRef.current) sizeObserver?.observe(popoverRef.current);
         return () => {
             cancelAnimationFrame(raf);
+            sizeObserver?.disconnect();
             window.removeEventListener('resize', reposition);
             window.removeEventListener('scroll', reposition, true);
         };

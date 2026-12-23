@@ -54,7 +54,7 @@ export default function StatusRing({ segments = [], size = 48, solid = null, chi
                                 cy={center}
                                 r={radius}
                                 fill="none"
-                                stroke={viewed ? '#475569' /* slate-600 */ : '#10b981' /* emerald-500 */}
+                                stroke={viewed ? 'var(--color-slate-600)' : 'var(--color-indigo-500)'}
                                 strokeWidth={2.5}
                                 strokeLinecap="round"
                                 strokeDasharray={`${dash} ${gapLen}`}

@@ -22,13 +22,13 @@ const DARK_THEME: ThemeDefinition = {
   id: 'dark',
   label: 'Oscuro',
   scheme: 'dark',
-  metaColor: '#0a1015',
-  swatches: ['#0a1015', '#121b22', '#13b584'],
+  metaColor: '#0e1113',
+  swatches: ['#0e1113', '#15191c', '#1f8ac6'],
 }
 
 export const THEMES: readonly ThemeDefinition[] = [
   DARK_THEME,
-  { id: 'light', label: 'Claro', scheme: 'light', metaColor: '#f3f6f7', swatches: ['#f3f6f7', '#ffffff', '#0da573'] },
+  { id: 'light', label: 'Claro', scheme: 'light', metaColor: '#f4f6f7', swatches: ['#f4f6f7', '#ffffff', '#1273ab'] },
   { id: 'rosa', label: 'Rosa', scheme: 'light', metaColor: '#fbe9ef', swatches: ['#fbe9ef', '#fdf7f9', '#9c164e'] },
   { id: 'menta', label: 'Menta', scheme: 'light', metaColor: '#e9fbf2', swatches: ['#e9fbf2', '#f7fdfa', '#169c70'] },
   { id: 'lavanda', label: 'Lavanda', scheme: 'light', metaColor: '#f1e9fb', swatches: ['#f1e9fb', '#f9f7fd', '#47169c'] },

@@ -22,16 +22,15 @@ const NOTIF_DURATION = 4000;
 // Máximo tiempo que una notificación se mantiene en cola esperando que el usuario vuelva (30s)
 const MAX_QUEUE_AGE = 30000;
 
-// Paleta Telegram-style para avatares sin foto
-const AVATAR_GRADIENTS = [
-    'from-rose-500 to-pink-600',
-    'from-violet-500 to-purple-600',
-    'from-emerald-500 to-teal-600',
-    'from-amber-500 to-orange-600',
-    'from-blue-500 to-indigo-600',
-    'from-fuchsia-500 to-pink-600',
-    'from-cyan-500 to-teal-600',
-    'from-red-500 to-rose-600',
+// Colores para avatares sin foto
+const AVATAR_COLORS = [
+    'bg-indigo-600',
+    'bg-sky-700',
+    'bg-amber-700',
+    'bg-emerald-700',
+    'bg-teal-700',
+    'bg-rose-700',
+    'bg-stone-600',
 ];
 
 function hashStr(str: string | undefined) {
@@ -114,7 +113,7 @@ const InAppNotification = ({ notif, onDismiss, onOpen }: InAppNotificationProps)
     const hasAvatar = notif.icon && notif.icon !== '/vite.svg' && notif.icon !== '/todos.svg';
     const initial = (notif.senderName || '?').charAt(0).toUpperCase();
     // Modulo siempre en rango; noUncheckedIndexedAccess no puede saberlo.
-    const gradientClass = AVATAR_GRADIENTS[hashStr(notif.senderName) % AVATAR_GRADIENTS.length]!;
+    const colorClass = AVATAR_COLORS[hashStr(notif.senderName) % AVATAR_COLORS.length]!;
 
     // Media label
     const bodyText = (() => {
@@ -151,15 +150,10 @@ const InAppNotification = ({ notif, onDismiss, onOpen }: InAppNotificationProps)
             <div
                 className="relative overflow-hidden rounded-2xl border border-fg/[0.06]"
                 style={{
-                    background: 'linear-gradient(145deg, var(--t-indigo-950) 0%, var(--t-slate-900) 50%, var(--t-indigo-950) 100%)',
+                    background: 'var(--t-slate-900)',
                     boxShadow: '0 20px 60px -12px rgba(0,0,0,0.6), 0 4px 20px -4px color-mix(in oklab, var(--t-indigo-600) 20%, transparent), inset 0 1px 0 color-mix(in oklab, var(--t-fg) 5%, transparent)',
                 }}
             >
-                {/* Glow sutil en hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: 'radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), color-mix(in oklab, var(--t-indigo-500) 6%, transparent), transparent 40%)' }}
-                />
-
                 <div className="relative flex items-center gap-3.5 p-3.5 pr-3">
                     {/* Avatar */}
                     <div className="relative flex-shrink-0">
@@ -177,7 +171,7 @@ const InAppNotification = ({ notif, onDismiss, onOpen }: InAppNotificationProps)
                                 />
                             ) : null}
                             <div
-                                className={`w-full h-full bg-gradient-to-br ${gradientClass} items-center justify-center text-on-accent font-bold text-xl`}
+                                className={`w-full h-full ${colorClass} items-center justify-center text-on-accent font-bold text-xl`}
                                 style={{ display: hasAvatar ? 'none' : 'flex' }}
                             >
                                 {initial}
@@ -224,7 +218,7 @@ const InAppNotification = ({ notif, onDismiss, onOpen }: InAppNotificationProps)
                         className="h-full rounded-full"
                         style={{
                             width: `${progress}%`,
-                            background: 'linear-gradient(90deg, var(--t-indigo-500), var(--t-purple-500), var(--t-purple-400))',
+                            background: 'var(--t-indigo-500)',
                             transition: 'none',
                         }}
                     />

@@ -98,7 +98,7 @@ export default function IncomingCall({ callerName, callerNumber, callType = 'vid
                 <div className="relative mx-auto w-32 h-32 mb-8">
                     <div className="absolute inset-0 bg-indigo-500/20 rounded-full animate-ping duration-1000"></div>
                     <div className="absolute inset-4 bg-indigo-500/30 rounded-full animate-ping duration-1000 delay-300"></div>
-                    <div className="relative w-32 h-32 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-on-accent text-4xl font-bold shadow-2xl">
+                    <div className="relative w-32 h-32 bg-indigo-600 rounded-full flex items-center justify-center text-on-accent text-4xl font-bold shadow-2xl">
                         {(callerName || callerNumber)?.charAt(0)?.toUpperCase()}
                     </div>
                     {/* Icono de tipo de llamada */}

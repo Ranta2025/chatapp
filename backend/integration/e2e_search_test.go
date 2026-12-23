@@ -239,6 +239,9 @@ func TestE2EMessageSearch(t *testing.T) {
 	t.Run("planner uses the partial trigram index", func(t *testing.T) {
 		err := db.Transaction(func(tx *gorm.DB) error {
 			require.NoError(t, tx.Exec("SET LOCAL enable_seqscan = off").Error)
+			// A GIN index is only reachable through a bitmap scan. On an almost empty
+			// database a plain B-tree index scan is cheaper, so it is ruled out too.
+			require.NoError(t, tx.Exec("SET LOCAL enable_indexscan = off").Error)
 			var plan []string
 			require.NoError(t, tx.Raw(`EXPLAIN SELECT id FROM messages
 				WHERE deleted_at IS NULL AND COALESCE(media_type,'') = ''

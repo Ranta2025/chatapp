@@ -33,6 +33,39 @@ describe('Popover', () => {
         container.remove();
     });
 
+    it('se recoloca cuando su contenido crece mientras está abierto', () => {
+        let notify: (() => void) | undefined;
+        const disconnect = vi.fn();
+        vi.stubGlobal('ResizeObserver', class {
+            constructor(callback: () => void) { notify = callback; }
+            observe() { /* the test fires the callback itself */ }
+            unobserve() { /* unused */ }
+            disconnect = disconnect;
+        });
+        const anchor = document.createElement('button');
+        const top = window.innerHeight - 60;
+        anchor.getBoundingClientRect = () => new DOMRect(20, top, 40, 40);
+        const container = document.createElement('div');
+        document.body.append(anchor, container);
+        const root = createRoot(container);
+        act(() => {
+            root.render(
+                <Popover open onClose={vi.fn()} anchorRef={{ current: anchor }}><div>menu</div></Popover>
+            );
+        });
+        const popover = document.querySelector<HTMLElement>('[role="menu"]');
+        if (!popover) throw new Error('no popover');
+
+        Object.defineProperty(popover, 'offsetHeight', { value: 300, configurable: true });
+        act(() => { notify?.(); });
+        expect(popover.style.top).toBe(`${top - 300 - 4}px`);
+
+        act(() => { root.unmount(); });
+        expect(disconnect).toHaveBeenCalled();
+        vi.unstubAllGlobals();
+        document.body.innerHTML = '';
+    });
+
     describe('menuNavigation (opt-in)', () => {
         afterEach(() => { vi.unstubAllGlobals(); document.body.innerHTML = ''; });
 

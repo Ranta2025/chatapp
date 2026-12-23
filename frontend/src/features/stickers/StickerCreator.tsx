@@ -264,7 +264,7 @@ export default function StickerCreator({
                 accept="image/*"
                 aria-label="Elegir imagen"
                 onChange={(event) => { void handlePick(event); }}
-                className="text-xs file:mr-2 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-3 file:py-1 file:text-on-accent"
+                className="text-xs file:mr-2 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-3 file:py-1 file:text-on-accent"
             />
 
             {error && <p role="alert" className="text-rose-400">{error}</p>}
@@ -342,7 +342,7 @@ export default function StickerCreator({
                         type="button"
                         onClick={() => { void handleCreate(); }}
                         disabled={busy}
-                        className="rounded-lg bg-emerald-600 px-3 py-2 font-medium disabled:opacity-50"
+                        className="rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3 py-2 font-medium text-on-accent transition-colors disabled:opacity-50"
                     >
                         {busy ? 'Creando…' : 'Crear sticker'}
                     </button>

@@ -12,12 +12,12 @@ import (
 	"gorm/backend/models"
 	"gorm/backend/repos"
 	"gorm/backend/utils"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gorm.io/gorm"
 )
 
 func searchTexts(rows []models.SearchRow) []string {
@@ -237,22 +237,25 @@ func TestE2EMessageSearch(t *testing.T) {
 	})
 
 	t.Run("planner uses the partial trigram index", func(t *testing.T) {
-		err := db.Transaction(func(tx *gorm.DB) error {
-			require.NoError(t, tx.Exec("SET LOCAL enable_seqscan = off").Error)
-			// A GIN index is only reachable through a bitmap scan. On an almost empty
-			// database a plain B-tree index scan is cheaper, so it is ruled out too.
-			require.NoError(t, tx.Exec("SET LOCAL enable_indexscan = off").Error)
-			var plan []string
-			require.NoError(t, tx.Raw(`EXPLAIN SELECT id FROM messages
-				WHERE deleted_at IS NULL AND COALESCE(media_type,'') = ''
-				AND norm(message) LIKE '%' || norm(?) || '%' ESCAPE '\'`, "cancion").Scan(&plan).Error)
-			joined := ""
-			for _, l := range plan {
-				joined += l + "\n"
-			}
-			assert.Contains(t, joined, "idx_messages_search_trgm", joined)
-			return nil
-		})
-		require.NoError(t, err)
+		// Con la base casi vacía cualquier índice parcial cuesta lo mismo y el
+		// plan depende del azar. Se cargan mensajes de relleno dentro de una
+		// transacción que siempre se revierte, para decidir con un tamaño real.
+		tx := db.Begin()
+		require.NoError(t, tx.Error)
+		defer tx.Rollback()
+		require.NoError(t, tx.Exec(`INSERT INTO messages
+			(created_at, updated_at, id_user, id_receptor, message, status, time, media_type)
+			SELECT now(), now(), ?, ?, 'relleno ' || md5(g::text), 'enviado', now(), ''
+			FROM generate_series(1, 5000) g`, alice.ID, bob.ID).Error)
+		require.NoError(t, tx.Exec("SELECT gin_clean_pending_list('idx_messages_search_trgm')").Error)
+		require.NoError(t, tx.Exec("ANALYZE messages").Error)
+		require.NoError(t, tx.Exec("SET LOCAL enable_seqscan = off").Error)
+
+		var plan []string
+		require.NoError(t, tx.Raw(`EXPLAIN SELECT id FROM messages
+			WHERE deleted_at IS NULL AND COALESCE(media_type,'') = ''
+			AND norm(message) LIKE '%' || norm(?) || '%' ESCAPE '\'`, "cancion").Scan(&plan).Error)
+		joined := strings.Join(plan, "\n")
+		assert.Contains(t, joined, "idx_messages_search_trgm", joined)
 	})
 }

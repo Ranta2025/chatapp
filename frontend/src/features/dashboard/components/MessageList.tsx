@@ -385,8 +385,8 @@ const MessageList = ({ searchQuery }: MessageListProps) => {
                                                 </div>
                                             ) : (
                                                 <div className="mt-0.5 -mb-0.5 flex items-center justify-end gap-1">
-                                                    <span className={isMine ? 'text-on-accent/60' : 'text-slate-400'}><ExpiryClock expiresAt={m.expiresAt} /></span>
-                                                    <span className={`text-[11px] ${isMine ? 'text-on-accent/60' : 'text-slate-400'}`}>
+                                                    <span className={isMine ? 'text-on-accent/70' : 'text-slate-400'}><ExpiryClock expiresAt={m.expiresAt} /></span>
+                                                    <span className={`text-[11px] ${isMine ? 'text-on-accent/70' : 'text-slate-400'}`}>
                                                         {m.edited && 'editado · '}{time}
                                                     </span>
                                                     {isMine && <MessageTicks status={m.status} />}

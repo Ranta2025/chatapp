@@ -18,15 +18,8 @@ interface Tab {
     id: SidebarView;
     label: string;
     placeholder: string;
+    icon: string;
 }
-
-const TABS: Tab[] = [
-    { id: 'chats', label: 'Chats', placeholder: 'Buscar chats' },
-    { id: 'groups', label: 'Grupos', placeholder: 'Buscar grupos' },
-    { id: 'contacts', label: 'Contactos', placeholder: 'Buscar contactos' },
-    { id: 'estados', label: 'Estados', placeholder: 'Buscar estados' },
-    { id: 'calls', label: 'Llamadas', placeholder: 'Buscar llamadas' },
-];
 
 const Icon = {
     settings: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z',
@@ -35,8 +28,20 @@ const Icon = {
     close: 'M6 18L18 6M6 6l12 12',
     userPlus: 'M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z',
     groupPlus: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+    group: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+    user: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
+    status: 'M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z',
+    phone: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
     chat: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
 };
+
+const TABS: Tab[] = [
+    { id: 'chats', label: 'Chats', placeholder: 'Buscar chats', icon: Icon.chat },
+    { id: 'groups', label: 'Grupos', placeholder: 'Buscar grupos', icon: Icon.group },
+    { id: 'contacts', label: 'Contactos', placeholder: 'Buscar contactos', icon: Icon.user },
+    { id: 'estados', label: 'Estados', placeholder: 'Buscar estados', icon: Icon.status },
+    { id: 'calls', label: 'Llamadas', placeholder: 'Buscar llamadas', icon: Icon.phone },
+];
 
 interface SvgProps {
     d: string;
@@ -109,7 +114,7 @@ const ListItem = ({ active, onClick, avatar, title, badge, subtitle, meta, unrea
                     <span role="img" aria-label="Silenciado" title="Silenciado" className="text-[13px] leading-none flex-shrink-0 opacity-70">🔇</span>
                 )}
                 {unread > 0 && (
-                    <span aria-label={unread === 1 ? '1 mensaje no leído' : `${unread} mensajes no leídos`} className="min-w-[20px] h-5 px-1.5 rounded-full bg-indigo-500 text-slate-950 text-[11px] font-bold flex items-center justify-center flex-shrink-0">
+                    <span aria-label={unread === 1 ? '1 mensaje no leído' : `${unread} mensajes no leídos`} className="min-w-[20px] h-5 px-1.5 rounded-full bg-indigo-600 text-on-accent text-[11px] font-bold flex items-center justify-center flex-shrink-0">
                         {unread > 99 ? '99+' : unread}
                     </span>
                 )}
@@ -257,7 +262,7 @@ const Sidebar = ({ onOpenProfile, onAddContact, onCreateGroup }: SidebarProps) =
                     <div className="min-w-0">
                         <div className="font-semibold text-slate-100 truncate">{user?.username}</div>
                         <div className="text-xs text-slate-500 truncate flex items-center gap-1.5">
-                            <span className={`w-1.5 h-1.5 rounded-full ${isConnected ? 'bg-indigo-400' : 'bg-amber-400 animate-pulse'}`} />
+                            <span className={`w-1.5 h-1.5 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`} />
                             {isConnected ? (profile?.telephon || 'Conectado') : 'Conectando…'}
                         </div>
                     </div>
@@ -298,24 +303,25 @@ const Sidebar = ({ onOpenProfile, onAddContact, onCreateGroup }: SidebarProps) =
                 </div>
             </div>
 
-            {/* Pestañas (control segmentado) */}
-            <nav className="px-4 pb-2" role="tablist">
-                <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-slate-950/60 border border-fg/[0.04]">
+            {/* Pestañas: barra inferior en móvil, sobre la lista en escritorio */}
+            <nav className="order-last lg:order-none border-t border-fg/[0.06] lg:border-t-0 px-2 lg:px-3 pt-1.5 lg:pt-0 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:pb-2" role="tablist">
+                <div className="grid grid-cols-5 gap-1">
                     {TABS.map(tab => (
                         <button
                             key={tab.id}
                             role="tab"
                             aria-selected={sidebarView === tab.id}
                             onClick={() => setSidebarView(tab.id)}
-                            className={`relative py-1.5 rounded-lg text-[13px] font-medium transition-all ${
+                            className={`flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors ${
                                 sidebarView === tab.id
-                                    ? 'bg-slate-800 text-slate-100 shadow-sm'
-                                    : 'text-slate-400 hover:text-slate-200'
+                                    ? 'bg-indigo-500/15 text-indigo-300'
+                                    : 'text-slate-400 hover:bg-fg/[0.04] hover:text-slate-200'
                             }`}
                         >
-                            {tab.label}
+                            <span className="relative">
+                                <Svg d={tab.icon} />
                             {tab.id === 'chats' && totalUnread > 0 && (
-                                <span className="absolute -top-1 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-indigo-500 text-slate-950 text-[10px] font-bold flex items-center justify-center">
+                                <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-on-accent text-[10px] font-bold flex items-center justify-center">
                                     {totalUnread > 99 ? '99+' : totalUnread}
                                 </span>
                             )}
@@ -325,6 +331,8 @@ const Sidebar = ({ onOpenProfile, onAddContact, onCreateGroup }: SidebarProps) =
                                     aria-label="Hay estados nuevos"
                                 />
                             )}
+                            </span>
+                            {tab.label}
                         </button>
                     ))}
                 </div>
@@ -399,7 +407,7 @@ const Sidebar = ({ onOpenProfile, onAddContact, onCreateGroup }: SidebarProps) =
                                             onClick={() => setSelected(c)}
                                             avatar={<Avatar src={avatarMap[c.telephon]} name={c.contactName || c.username} size="lg" online={online} />}
                                             title={c.contactName || c.username}
-                                            subtitle={online ? <span className="text-indigo-400">en línea</span> : (formatLastSeen(lastSeenMap[c.telephon]) || c.telephon)}
+                                            subtitle={online ? <span className="text-emerald-400">en línea</span> : (formatLastSeen(lastSeenMap[c.telephon]) || c.telephon)}
                                         />
                                     );
                                 })}

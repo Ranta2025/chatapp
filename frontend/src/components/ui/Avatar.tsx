@@ -1,4 +1,4 @@
-// Avatar reutilizable: foto o inicial sobre un degradado estable por nombre,
+// Avatar reutilizable: foto o inicial sobre un color estable por nombre,
 // con indicador opcional de "en línea".
 
 import type { JSX } from 'react';
@@ -6,7 +6,7 @@ import type { JSX } from 'react';
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
 
 export interface AvatarProps {
-    /** URL de la foto de perfil; si falta, se muestra la inicial sobre un degradado. */
+    /** URL de la foto de perfil; si falta, se muestra la inicial sobre un color. */
     src?: string;
     name?: string;
     size?: AvatarSize;
@@ -16,14 +16,14 @@ export interface AvatarProps {
     className?: string;
 }
 
-const GRADIENTS = [
-    'from-indigo-500 to-purple-500',
-    'from-sky-500 to-indigo-500',
-    'from-amber-500 to-rose-500',
-    'from-fuchsia-500 to-violet-500',
-    'from-purple-500 to-sky-600',
-    'from-rose-500 to-orange-400',
-    'from-lime-500 to-indigo-600',
+const COLORS = [
+    'bg-indigo-600',
+    'bg-sky-700',
+    'bg-amber-700',
+    'bg-emerald-700',
+    'bg-teal-700',
+    'bg-rose-700',
+    'bg-stone-600',
 ];
 
 const SIZES = {
@@ -48,21 +48,21 @@ const hash = (text: string): number => {
 
 export default function Avatar({ src, name = '', size = 'md', online = false, ringClass = 'ring-slate-900', className = '' }: AvatarProps): JSX.Element {
     const initial = (name || '?').trim().charAt(0).toUpperCase() || '?';
-    // El módulo (%) de GRADIENTS.length siempre cae dentro del array.
-    const gradient = GRADIENTS[hash(name || '?') % GRADIENTS.length]!;
+    // El módulo (%) de COLORS.length siempre cae dentro del array.
+    const color = COLORS[hash(name || '?') % COLORS.length]!;
 
     return (
         <div className={`relative flex-shrink-0 ${SIZES[size]} ${className}`}>
             {src ? (
                 <img src={src} alt={name} className="w-full h-full rounded-full object-cover" loading="lazy" />
             ) : (
-                <div className={`w-full h-full rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center font-semibold text-on-accent select-none`}>
+                <div className={`w-full h-full rounded-full ${color} flex items-center justify-center font-semibold text-on-accent select-none`}>
                     {initial}
                 </div>
             )}
             {online && (
                 <span
-                    className={`absolute bottom-0 right-0 ${DOT_SIZES[size]} rounded-full bg-indigo-400 ring-2 ${ringClass}`}
+                    className={`absolute bottom-0 right-0 ${DOT_SIZES[size]} rounded-full bg-emerald-400 ring-2 ${ringClass}`}
                     aria-label="En línea"
                 />
             )}

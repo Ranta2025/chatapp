@@ -6,6 +6,7 @@ import HighlightedText from './HighlightedText';
 import api from '../../../api/axios';
 import AddContactModal from './AddContactModal';
 import Popover from '../../../components/ui/Popover';
+import Avatar from '../../../components/ui/Avatar';
 import MuteMenuItems from './MuteMenu';
 import MediaContent from '../../../components/MediaContent';
 import { replyPreviewText } from '../../../lib/mediaMessage';
@@ -114,7 +115,7 @@ export const GroupMessageBubble = ({ msg, isMine, replySender, onEdit, onDelete,
                 <div className={
                     isSticker
                         ? 'relative text-sm leading-relaxed break-words'
-                        : `relative px-3 py-2 rounded-2xl shadow-sm text-sm leading-relaxed break-words ${isMine ? 'bg-indigo-600 text-on-accent rounded-tr-sm' : 'bg-slate-800 text-slate-100 rounded-tl-sm'}`
+                        : `relative px-3 py-2 rounded-2xl shadow-sm text-[14.5px] leading-snug break-words ${isMine ? 'bg-indigo-700 text-on-accent rounded-br-md' : 'bg-slate-800 text-slate-100 rounded-bl-md'}`
                 } {...bindLongPress(msg.messageID)}>
                     {/* Sender name for non-mine messages */}
                     {!isMine && (
@@ -141,7 +142,7 @@ export const GroupMessageBubble = ({ msg, isMine, replySender, onEdit, onDelete,
                             </div>
                         </div>
                     ) : (
-                        <div className={`text-[10px] mt-1 flex items-center gap-1 ${isMine ? 'text-indigo-200/70 justify-end' : 'text-slate-500'}`}>
+                        <div className={`text-[11px] mt-0.5 -mb-0.5 flex items-center justify-end gap-1 ${isMine ? 'text-on-accent/70' : 'text-slate-400'}`}>
                             {msg.edited && <span>editado</span>}
                             <ExpiryClock expiresAt={msg.expiresAt} />
                             <span>{formatTime(msg.time)}</span>
@@ -876,19 +877,14 @@ const GroupChatWindowInner = () => {
                 </button>
 
                 {/* Avatar */}
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-tr from-purple-600 to-indigo-600 rounded-full flex items-center justify-center font-bold text-on-accent text-lg flex-shrink-0 shadow overflow-hidden">
-                    {selectedGroup.avatarUrl
-                        ? <img src={selectedGroup.avatarUrl} alt="grupo" className="w-full h-full object-cover" />
-                        : selectedGroup.name?.charAt(0)?.toUpperCase()
-                    }
-                </div>
+                <Avatar src={selectedGroup.avatarUrl} name={selectedGroup.name} size="md" />
 
                 {/* Info — click opens side panel */}
                 <div className="flex-1 min-w-0 cursor-pointer" onClick={() => setShowMembers(!showMembers)}>
                     <div className="font-semibold text-slate-100 truncate">{selectedGroup.name}</div>
                     <div className="text-xs text-slate-400 truncate">
                         {typingInGroup.length > 0 ? (
-                            <span className="text-indigo-400 italic animate-pulse">alguien está escribiendo...</span>
+                            <span className="text-indigo-400 font-medium">alguien está escribiendo…</span>
                         ) : (
                             `${selectedGroup.memberCount ?? '?'} miembros`
                         )}
@@ -990,7 +986,7 @@ const GroupChatWindowInner = () => {
                                         className="relative w-24 h-24 rounded-full overflow-hidden shadow-xl focus:outline-none"
                                         aria-label="Foto del grupo"
                                         disabled={uploadingAvatar || (!selectedGroup.avatarUrl && !canEditInfoNow)}>
-                                        <div className="w-full h-full bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-4xl font-bold text-on-accent">
+                                        <div className="w-full h-full bg-indigo-600 flex items-center justify-center text-4xl font-bold text-on-accent">
                                             {selectedGroup.avatarUrl
                                                 ? <img src={selectedGroup.avatarUrl} alt="grupo" className="w-full h-full object-cover" />
                                                 : selectedGroup.name?.charAt(0)?.toUpperCase()
@@ -1190,7 +1186,7 @@ const GroupChatWindowInner = () => {
                                                     onClick={() => !isSelf && setMemberMenuOpen(isOpen ? null : m.telephon)}
                                                     className={`flex items-center gap-3 px-4 py-3 transition-colors ${!isSelf ? 'hover:bg-fg/5 cursor-pointer' : ''}`}>
                                                     {/* Avatar */}
-                                                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-600 to-slate-500 flex items-center justify-center text-base font-bold text-fg flex-shrink-0 overflow-hidden">
+                                                    <div className="w-11 h-11 rounded-full bg-slate-700 flex items-center justify-center text-base font-bold text-fg flex-shrink-0 overflow-hidden">
                                                         {(isSelf ? myAvatar : avatarMap[m.telephon]) ? (
                                                             <img src={isSelf ? myAvatar : avatarMap[m.telephon]} alt="" className="w-full h-full object-cover" />
                                                         ) : (

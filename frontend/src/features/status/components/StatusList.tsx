@@ -62,7 +62,7 @@ const StatusList = () => {
                         aria-label={mine.length > 0 ? 'Ver mi estado' : 'Añadir estado'}
                     >
                         {mine.length > 0 ? (
-                            <StatusRing segments={mineSegments} size={52} solid="#6366f1">
+                            <StatusRing segments={mineSegments} size={52} solid="var(--color-indigo-500)">
                                 <Avatar src={myAvatar} name={profile?.username} size="lg" />
                             </StatusRing>
                         ) : (

@@ -10,12 +10,12 @@ const FEATURES = [
 
 /** Vista previa decorativa de una conversación (panel de marca) */
 const ChatPreview = () => (
-    <div className="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl shadow-black/40 space-y-3">
+    <div className="bg-slate-900 border border-fg/[0.06] rounded-2xl p-5 w-full max-w-sm space-y-3">
         <div className="flex items-center gap-3 pb-3 border-b border-fg/[0.06]">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-sm font-semibold">L</div>
+            <div className="w-9 h-9 rounded-full bg-amber-700 text-on-accent flex items-center justify-center text-sm font-semibold">L</div>
             <div>
                 <div className="text-sm font-semibold">Laura</div>
-                <div className="text-[11px] text-indigo-400">escribiendo…</div>
+                <div className="text-[11px] text-emerald-400">escribiendo…</div>
             </div>
         </div>
         <div className="flex justify-start">
@@ -57,7 +57,7 @@ export default function AuthLayout({ children, title, subtitle, footer, backTo =
                     <div className="space-y-10 max-w-lg">
                         <h1 className="text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.1]">
                             Habla con los tuyos,{' '}
-                            <span className="text-gradient">sin esperas.</span>
+                            <span className="text-indigo-400">sin esperas.</span>
                         </h1>
                         <ChatPreview />
                         <ul className="space-y-4">
@@ -96,11 +96,11 @@ export default function AuthLayout({ children, title, subtitle, footer, backTo =
                     <div className="flex-1 flex flex-col justify-center py-10">
                         <div className="w-full max-w-md mx-auto animate-slide-up">
                             <div className="mb-8">
-                                <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+                                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h2>
                                 {subtitle && <p className="mt-2 text-slate-400">{subtitle}</p>}
                             </div>
 
-                            <div className="glass rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/30">
+                            <div className="bg-slate-900 border border-fg/[0.06] rounded-2xl p-6 sm:p-8">
                                 {children}
                             </div>
 

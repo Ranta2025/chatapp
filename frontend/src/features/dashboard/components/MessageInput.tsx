@@ -148,7 +148,7 @@ const MessageInput = () => {
                 
                 {currentDraft.trim() ? (
                     <button
-                        className="h-[44px] w-[44px] flex-shrink-0 flex items-center justify-center rounded-full bg-indigo-500 hover:bg-indigo-400 text-slate-950 shadow-lg shadow-indigo-500/25 transition-all active:scale-95"
+                        className="h-[44px] w-[44px] flex-shrink-0 flex items-center justify-center rounded-full bg-indigo-600 hover:bg-indigo-700 text-on-accent transition-all active:scale-95"
                         aria-label="Enviar mensaje"
                         onClick={handleSend}
                     >
@@ -158,7 +158,7 @@ const MessageInput = () => {
                     </button>
                 ) : (
                     <button
-                        className={`h-[44px] w-[44px] flex-shrink-0 flex items-center justify-center rounded-full transition-all active:scale-95 ${isRecording ? 'bg-rose-500 text-on-accent animate-pulse' : 'bg-indigo-500 hover:bg-indigo-400 text-slate-950 shadow-lg shadow-indigo-500/25'}`}
+                        className={`h-[44px] w-[44px] flex-shrink-0 flex items-center justify-center rounded-full transition-all active:scale-95 ${isRecording ? 'bg-rose-500 text-on-accent animate-pulse' : 'bg-indigo-600 hover:bg-indigo-700 text-on-accent'}`}
                         aria-label={isRecording ? 'Detener y enviar nota de voz' : 'Grabar nota de voz'}
                         onClick={isRecording ? stopRecording : startRecording}
                     >

@@ -53,10 +53,7 @@ const WelcomePane = ({ isConnected }: { isConnected: boolean }) => (
     <div className="hidden lg:flex flex-1 flex-col min-h-0 min-w-0 chat-surface relative">
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-fade-in">
             <div className="relative mb-8">
-                <div className="absolute inset-0 rounded-[2rem] bg-indigo-500/20 blur-2xl" />
-                <div className="relative w-24 h-24 rounded-[2rem] bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-glow">
-                    <img src="/todos.svg" alt="" className="w-14 h-14" />
-                </div>
+                <img src="/todos.svg" alt="" className="w-20 h-20" />
             </div>
             <h2 className="text-3xl font-bold tracking-tight text-slate-100 mb-3">todos para escritorio</h2>
             <p className="max-w-md text-slate-400 leading-relaxed">
@@ -78,7 +75,7 @@ const WelcomePane = ({ isConnected }: { isConnected: boolean }) => (
                 ))}
             </div>
             <div className="mt-10 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium">
-                <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-indigo-400' : 'bg-amber-400 animate-pulse'}`} />
+                <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`} />
                 <span className={isConnected ? 'text-slate-300' : 'text-amber-300'}>
                     {isConnected ? 'Conectado' : 'Conectando…'}
                 </span>
@@ -191,7 +188,7 @@ const ChatWindow = ({ onShowContactDetails, onStartCall }: ChatWindowProps) => {
                             {isTyping ? (
                                 <span className="text-indigo-400 font-medium">escribiendo…</span>
                             ) : isOnline ? (
-                                <span className="text-indigo-400">en línea</span>
+                                <span className="text-emerald-400">en línea</span>
                             ) : (
                                 <span className="text-slate-500">{formatLastSeen(lastSeenMap[selected.telephon]) || selected.telephon}</span>
                             )}
@@ -211,10 +208,6 @@ const ChatWindow = ({ onShowContactDetails, onStartCall }: ChatWindowProps) => {
                     <button onClick={chatSearch.isOpen ? chatSearch.close : chatSearch.open} className="icon-btn" title="Buscar" aria-label="Buscar en el chat" aria-pressed={chatSearch.isOpen}>
                         <Svg d={SearchGlyph} />
                     </button>
-                    <span className="w-px h-6 bg-fg/10 mx-1" />
-                    <button onClick={handleClearChat} className="icon-btn hover:!text-rose-400 hover:!bg-rose-500/10" title="Vaciar chat" aria-label="Vaciar chat">
-                        <Svg d={TrashIcon} />
-                    </button>
                     <button ref={optionsTriggerRef} onClick={() => setOptionsOpen(v => !v)} className="icon-btn"
                             title="Más opciones" aria-label="Más opciones" aria-haspopup="menu" aria-expanded={optionsOpen}>
                         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
@@ -230,6 +223,16 @@ const ChatWindow = ({ onShowContactDetails, onStartCall }: ChatWindowProps) => {
                         className="bg-slate-800 border border-fg/10 rounded-xl shadow-xl overflow-hidden min-w-[220px]"
                     >
                         <MuteMenuItems key={selected.telephon} target={{ kind: 'direct', key: selected.telephon }} onDone={closeOptions} />
+                        <div className="border-t border-fg/5" />
+                        <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => { closeOptions(); void handleClearChat(); }}
+                            className="w-full text-left px-4 py-2.5 text-sm text-rose-400 hover:bg-rose-500/10 flex items-center gap-2"
+                        >
+                            <Svg d={TrashIcon} className="h-4 w-4" />
+                            Vaciar chat
+                        </button>
                     </Popover>
                 </div>
             </header>
@@ -244,7 +247,7 @@ const ChatWindow = ({ onShowContactDetails, onStartCall }: ChatWindowProps) => {
                     </span>
                     <button
                         onClick={() => setShowAddContactModal(true)}
-                        className="px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-500 hover:bg-indigo-400 text-slate-950 transition-colors flex-shrink-0"
+                        className="px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-on-accent transition-colors flex-shrink-0"
                     >
                         Agregar
                     </button>

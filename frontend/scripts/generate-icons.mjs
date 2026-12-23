@@ -14,15 +14,9 @@ function createLogoSVG(size) {
     const y2 = Math.round(size * 0.47);
     
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#13b584"/>
-      <stop offset="100%" style="stop-color:#08aecb"/>
-    </linearGradient>
-  </defs>
-  <rect width="${size}" height="${size}" rx="${rx}" fill="url(#bg)"/>
+  <rect width="${size}" height="${size}" rx="${rx}" fill="#1273ab"/>
   <text x="${x1}" y="${y1}" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="${fontSize1}" fill="white">T</text>
-  <text x="${x2}" y="${y2}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${fontSize2}" fill="#d1faea">2</text>
+  <text x="${x2}" y="${y2}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${fontSize2}" fill="#d2ebf8">2</text>
 </svg>`;
 }
 
@@ -51,16 +45,10 @@ function createMaskableSVG(size) {
     const y2 = padding + Math.round(innerSize * 0.47);
     
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#13b584"/>
-      <stop offset="100%" style="stop-color:#08aecb"/>
-    </linearGradient>
-  </defs>
-  <rect width="${size}" height="${size}" fill="#08aecb"/>
-  <rect x="${padding}" y="${padding}" width="${innerSize}" height="${innerSize}" rx="${rx}" fill="url(#bg)"/>
+  <rect width="${size}" height="${size}" fill="#1273ab"/>
+  <rect x="${padding}" y="${padding}" width="${innerSize}" height="${innerSize}" rx="${rx}" fill="#1273ab"/>
   <text x="${x1}" y="${y1}" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="${fontSize1}" fill="white">T</text>
-  <text x="${x2}" y="${y2}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${fontSize2}" fill="#d1faea">2</text>
+  <text x="${x2}" y="${y2}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${fontSize2}" fill="#d2ebf8">2</text>
 </svg>`;
 }
 
@@ -68,7 +56,7 @@ writeFileSync(`${outDir}/maskable-512x512.svg`, createMaskableSVG(512));
 console.log('Generated maskable-512x512.svg');
 
 // Rasterize SVG to PNG (static assets checked into git)
-const BG = '#0a1015';
+const BG = '#0e1113';
 
 function toPng(svg, size) {
     return new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();

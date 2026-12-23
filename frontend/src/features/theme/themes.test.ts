@@ -83,13 +83,13 @@ describe('theme registry vs index.css', () => {
       expect(css).toContain(`--color-${n}: var(--t-${n});`)
   })
 
-  it('keeps the dark theme values identical to the pre-theming palette', () => {
+  it('pins the dark theme brand palette', () => {
     const dark = themeTokens('dark')
-    expect(dark['--t-slate-950']).toBe('#0a1015')
-    expect(dark['--t-slate-900']).toBe('#121b22')
-    expect(dark['--t-slate-100']).toBe('#e9edef')
-    expect(dark['--t-indigo-500']).toBe('#13b584')
-    expect(dark['--t-indigo-700']).toBe('#0a7559')
+    expect(dark['--t-slate-950']).toBe('#0e1113')
+    expect(dark['--t-slate-900']).toBe('#15191c')
+    expect(dark['--t-slate-100']).toBe('#ebedee')
+    expect(dark['--t-indigo-500']).toBe('#1f8ac6')
+    expect(dark['--t-indigo-700']).toBe('#0f6190')
     expect(dark['--t-purple-500']).toBe('#08aecb')
     expect(dark['--t-border-subtle']).toBe('rgb(255 255 255 / 0.1)')
     expect(dark['--t-scrim']).toBe('rgb(0 0 0 / 0.6)')

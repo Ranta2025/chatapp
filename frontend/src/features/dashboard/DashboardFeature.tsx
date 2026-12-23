@@ -22,7 +22,7 @@ import { useEscapeToClose } from '../../hooks/useEscapeToClose';
 const CallRoom = lazy(() => import('../../components/CallRoom'));
 
 /**
- * CallingOverlay - Muestra el estado "Llamando..." mientras espera que el receptor conteste.
+ * CallingOverlay - Muestra el estado "Llamando…" mientras espera que el receptor conteste.
  * Reproduce un tono de llamada saliente y muestra el nombre/número del contacto.
  */
 interface CallingOverlayProps {
@@ -96,7 +96,7 @@ const CallingOverlay = ({ callState, onEndCall }: CallingOverlayProps) => {
 
     return (
         <div className="fixed inset-0 z-call bg-black/80 backdrop-blur-md flex items-center justify-center">
-            <div className="bg-gradient-to-b from-gray-900 to-gray-800 rounded-[2rem] p-10 w-80 text-center shadow-2xl border border-on-accent/10 relative overflow-hidden">
+            <div className="bg-gray-900 rounded-[2rem] p-10 w-80 text-center shadow-2xl border border-on-accent/10 relative overflow-hidden">
                 {/* Animación de ondas */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-40 h-40 border border-indigo-500/20 rounded-full animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
@@ -104,21 +104,21 @@ const CallingOverlay = ({ callState, onEndCall }: CallingOverlayProps) => {
                 </div>
                 <div className="relative z-10">
                     {/* Avatar / Icono */}
-                    <div className="w-24 h-24 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-2xl shadow-indigo-500/30">
+                    <div className="w-24 h-24 bg-indigo-600 rounded-full mx-auto mb-6 flex items-center justify-center">
                         <span className="text-on-accent text-3xl font-bold">
                             {(callState.remoteName || callState.remoteTelephon)?.charAt(0)?.toUpperCase() || '?'}
                         </span>
                     </div>
 
                     {/* Estado */}
-                    <h2 className="text-xl font-bold text-on-accent mb-1">Llamando...</h2>
-                    <p className="text-indigo-300 font-medium mb-1">
+                    <h2 className="text-xl font-bold text-on-accent mb-1">Llamando…</h2>
+                    <p className="text-on-accent/80 font-medium mb-1">
                         {callState.remoteName || callState.remoteTelephon}
                     </p>
-                    <p className="text-slate-500 text-sm mb-2">
+                    <p className="text-on-accent/60 text-sm mb-2">
                         {callState.callType === 'video' ? 'Videollamada' : 'Llamada de voz'}
                     </p>
-                    <p className="text-slate-600 text-xs font-mono mb-8">{formatTime(elapsed)}</p>
+                    <p className="text-on-accent/60 text-xs font-mono mb-8">{formatTime(elapsed)}</p>
 
                     {/* Botón colgar */}
                     <button
